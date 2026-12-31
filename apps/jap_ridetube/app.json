@@ -1,0 +1,395 @@
+{
+  "id": "jap_ridetube",
+  "title": "YouTube",
+  "description": "Vídeo no carro: cliente não oficial do YouTube. Início, Inscrições e Assistir mais tarde, busca, canais e capítulos.",
+  "id8": {
+    "id": "jap_ridetube8",
+    "loggingId": "RTB8",
+    "maxDiskUsage": 268435456,
+    "description": "Vídeo no carro para iDrive 8: cliente não oficial do YouTube com busca por teclado na tela, canais e capítulos."
+  },
+  "version": "0.9.0",
+  "license": "GPL-3.0-or-later",
+  "vendor": "custom",
+  "loggingId": "OAA6",
+  "iconGlyph": "RT",
+  "signals": {
+    "de.bmw.infotainment.vehicle.Vehicle2": {
+      "statusCarSpeed2": "rs"
+    },
+    "de.bmw.infotainment.vehicle.CDS": {
+      "statusBattery2": "rs"
+    }
+  },
+  "screens": [
+    {
+      "name": "VIEW",
+      "kind": "canvas",
+      "title": "YouTube",
+      "hmi": false,
+      "bg": "#0f0f0f",
+      "buttons": [
+        [
+          "BTN_PLAY",
+          "Reproduzir"
+        ],
+        [
+          "BTN_RW",
+          "-10 s"
+        ],
+        [
+          "BTN_FF",
+          "+10 s"
+        ],
+        [
+          "BTN_LIST",
+          "Player"
+        ],
+        [
+          "BTN_FIND",
+          "Buscar"
+        ]
+      ]
+    },
+    {
+      "name": "MAIN",
+      "kind": "menu",
+      "title": "Buscar no YouTube",
+      "settings": true,
+      "items": [
+        [
+          "button",
+          "BTN_SEARCH",
+          "Buscar"
+        ],
+        [
+          "text",
+          "MAIN_INFO",
+          ""
+        ],
+        [
+          "button",
+          "BTN_NOW",
+          "Tocando agora"
+        ],
+        [
+          "button",
+          "BTN_RESULTS",
+          "Resultados"
+        ],
+        [
+          "button",
+          "BTN_HOME",
+          "Início"
+        ],
+        [
+          "button",
+          "BTN_SUBS",
+          "Inscrições"
+        ],
+        [
+          "button",
+          "BTN_WL",
+          "Assistir mais tarde"
+        ],
+        [
+          "button",
+          "BTN_S1",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S2",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S3",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S4",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S5",
+          ""
+        ],
+        [
+          "button",
+          "BTN_S6",
+          ""
+        ],
+        [
+          "button",
+          "BTN_ACCOUNT",
+          "Entrar"
+        ],
+        [
+          "text",
+          "MAIN_SB",
+          "Pulos: SponsorBlock (sponsor.ajay.app), CC BY-NC-SA 4.0"
+        ]
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "key": "fill",
+      "label": "Preencher tela (corta o vídeo; desligado: barras laterais) - iDrive 7",
+      "type": "bool",
+      "default": false,
+      "reset": 2
+    },
+    {
+      "key": "zoom",
+      "label": "Tamanho da imagem - iDrive 8 (também no botão Zoom do player)",
+      "type": "choice",
+      "default": "fit",
+      "options": [
+        [
+          "fit",
+          "Ajustar: imagem inteira, bordas pretas"
+        ],
+        [
+          "z1",
+          "Zoom 1"
+        ],
+        [
+          "z2",
+          "Zoom 2"
+        ],
+        [
+          "fill",
+          "Preencher: largura total, topo e base cortados"
+        ]
+      ]
+    },
+    {
+      "key": "dim",
+      "label": "Brilho da imagem (vídeo forte à noite)",
+      "type": "choice",
+      "default": "100",
+      "options": [
+        [
+          "100",
+          "100 %"
+        ],
+        [
+          "85",
+          "85 %"
+        ],
+        [
+          "70",
+          "70 %"
+        ],
+        [
+          "55",
+          "55 %"
+        ]
+      ]
+    },
+    {
+      "key": "quality",
+      "label": "Qualidade do vídeo",
+      "type": "choice",
+      "default": "auto",
+      "options": [
+        [
+          "auto",
+          "Auto (720p no Wi-Fi, 480p nos dados)"
+        ],
+        [
+          "720",
+          "720p"
+        ],
+        [
+          "480",
+          "480p (menos dados)"
+        ],
+        [
+          "360",
+          "360p (mínimo de dados)"
+        ]
+      ]
+    },
+    {
+      "key": "after",
+      "label": "Ao terminar o vídeo",
+      "type": "choice",
+      "default": "next",
+      "options": [
+        [
+          "next",
+          "Reproduzir o próximo da fileira"
+        ],
+        [
+          "repeat",
+          "Repetir o mesmo vídeo"
+        ],
+        [
+          "stop",
+          "Parar"
+        ]
+      ]
+    },
+    {
+      "key": "video_driving",
+      "label": "Vídeo em movimento - por sua conta e risco (somente se codificado)",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "members",
+      "label": "Mostrar vídeos apenas para membros",
+      "type": "bool",
+      "default": false
+    },
+    {
+      "key": "sb_sponsor",
+      "label": "SponsorBlock: Patrocinadores",
+      "type": "choice",
+      "default": "skip",
+      "options": [
+        [
+          "skip",
+          "Pular"
+        ],
+        [
+          "ask",
+          "Mostrar botão Pular"
+        ],
+        [
+          "off",
+          "Desligado"
+        ]
+      ]
+    },
+    {
+      "key": "sb_selfpromo",
+      "label": "SponsorBlock: Autopromoção",
+      "type": "choice",
+      "default": "skip",
+      "options": [
+        [
+          "skip",
+          "Pular"
+        ],
+        [
+          "ask",
+          "Mostrar botão Pular"
+        ],
+        [
+          "off",
+          "Desligado"
+        ]
+      ]
+    },
+    {
+      "key": "sb_interaction",
+      "label": "SponsorBlock: Pedidos de like/inscrição",
+      "type": "choice",
+      "default": "skip",
+      "options": [
+        [
+          "skip",
+          "Pular"
+        ],
+        [
+          "ask",
+          "Mostrar botão Pular"
+        ],
+        [
+          "off",
+          "Desligado"
+        ]
+      ]
+    },
+    {
+      "key": "sb_intro",
+      "label": "SponsorBlock: Introduções",
+      "type": "choice",
+      "default": "skip",
+      "options": [
+        [
+          "skip",
+          "Pular"
+        ],
+        [
+          "ask",
+          "Mostrar botão Pular"
+        ],
+        [
+          "off",
+          "Desligado"
+        ]
+      ]
+    },
+    {
+      "key": "sb_outro",
+      "label": "SponsorBlock: Encerramentos e créditos",
+      "type": "choice",
+      "default": "ask",
+      "options": [
+        [
+          "skip",
+          "Pular"
+        ],
+        [
+          "ask",
+          "Mostrar botão Pular"
+        ],
+        [
+          "off",
+          "Desligado"
+        ]
+      ]
+    },
+    {
+      "key": "sb_music_offtopic",
+      "label": "SponsorBlock: Trechos fora da música",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        [
+          "skip",
+          "Pular"
+        ],
+        [
+          "ask",
+          "Mostrar botão Pular"
+        ],
+        [
+          "off",
+          "Desligado"
+        ]
+      ]
+    },
+    {
+      "key": "battery",
+      "label": "Parado: pausar quando a bateria 12V estiver abaixo de",
+      "type": "choice",
+      "default": "65",
+      "options": [
+        [
+          "60",
+          "60 %"
+        ],
+        [
+          "65",
+          "65 %"
+        ],
+        [
+          "70",
+          "70 %"
+        ],
+        [
+          "0",
+          "Nunca"
+        ]
+      ]
+    }
+  ]
+}
